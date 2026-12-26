@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Köprübaşı kule savaşı</title>
+<meta name="claude:search" content="Köprübaşı, telefonda dikey oynanan gerçek zamanlı bir kart ve kule savaşı oyunu. Oyuncu iksir harcayarak sekiz karttan asker, bina ve ateş topu sürer, üç dakikada bota veya arkadaşına karşı kule yıkmaya çalışır. Üç zorluk seviyesi ve aynı anda bağlanan arkadaşa meydan okuma modu var. 3B oyuncak görünümlü birimler, çimenli arena, turkuaz nehir, mavi ve kırmızı takımlar. Clash Royale tarzı, kule savunma, strateji.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta property="og:title" content="Köprübaşı: maça davetlisin!">
+<meta property="og:description" content="Linke dokun, 3 dakikalık kule savaşına katıl. İndirme ve üyelik yok.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://afsngr.github.io/Koprubasi/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c3f49">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#0c3f49;--edge:#072a31;--cream:#fff3dc;--blue:#2f6be0;--red:#dd3b46;--pink:#e0439f;--ink:#33202b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:600 16px/1.3 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100%;width:min(100%,62vh);min-width:min(100%,320px);margin:auto;display:flex;flex-direction:column;background:var(--edge);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);position:relative;box-shadow:0 0 0 6px #125563}
+header{background:linear-gradient(#17606e,#0c3f49);border-bottom:3px solid #241320;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 14px}
+header p{margin:0;flex:1;line-height:1.1}
+header small{display:block;font-size:13px;opacity:.8}
+.cr{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:32px;border-radius:9px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.cr{border:2px solid #241320;box-shadow:inset 0 2px 0 #ffffff66;text-shadow:0 2px 0 #24132099}.r{background:var(--red)}.b{background:var(--blue)}
+#time{font-weight:800;font-size:24px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+#pause{width:44px;height:44px;border-radius:12px;background:#125563;display:grid;place-items:center}
+#pause i{width:14px;height:16px;border:solid var(--cream);border-width:0 5px}
+#stage{flex:1;position:relative;min-height:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#say{position:absolute;left:0;right:0;top:40%;margin:0;text-align:center;font-weight:800;font-size:30px;line-height:1.05;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s cubic-bezier(.3,2,.5,1)}
+#say.on{opacity:1;transform:none}
+footer{padding:14px 10px 10px;background:linear-gradient(#17606e,#072a31);border-top:3px solid #241320;box-shadow:inset 0 3px 0 #3d93a0}
+#hand{display:grid;grid-template-columns:.62fr repeat(4,1fr);gap:7px;align-items:end}
+.card{position:relative;background:linear-gradient(#ffe9b8,#e2b766);border-radius:12px;padding:3px 3px 2px;color:var(--ink);border:2px solid #241320;box-shadow:inset 0 2px 0 #fff8e0,0 4px 0 #7a4a25;transition:transform .14s cubic-bezier(.3,1.8,.5,1);overflow:visible}
+.card canvas{display:block;width:100%;aspect-ratio:1/.92;border-radius:8px;box-shadow:0 0 0 1.5px #241320;pointer-events:none}
+.card span{display:block;text-align:center;font-size:13px;line-height:1.35;white-space:nowrap;letter-spacing:-.02em;pointer-events:none}
+.card b{position:absolute;top:-9px;left:-8px;width:30px;height:30px;border-radius:50% 50% 50% 8px;background:radial-gradient(circle at 35% 30%,#ff9ad6,#e0439f 45%,#a01f70);border:2px solid #241320;color:#fff;font-weight:800;font-size:18px;line-height:27px;text-align:center;pointer-events:none;z-index:1}
+.card.sel{transform:translateY(-12px) scale(1.05);box-shadow:inset 0 2px 0 #fff8e0,0 4px 0 #7a4a25,0 0 0 3px #fff,0 0 18px 4px #ffe07a}
+.card.poor::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(#241320b0 var(--f,0%),#24132038 0);pointer-events:none}
+.card.poor canvas{filter:saturate(.45)}
+#next{font-size:13px;text-align:center}
+#next .card{pointer-events:none}
+#el{display:flex;align-items:center;gap:8px;margin-top:9px}
+#el b{font-weight:800;font-size:22px;line-height:1;width:27px;text-align:center}
+#bar{flex:1;height:20px;border-radius:10px;background:#041b20;border:2px solid #241320;overflow:hidden;position:relative}
+#bar i{display:block;height:100%;background:var(--pink);transform-origin:left;box-shadow:inset 0 6px 0 #ff9ad6}
+#bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--edge) calc(10% - 2px) 10%)}
+.over{position:absolute;inset:0;background:#072a31b8;display:grid;place-items:center;padding:20px;z-index:3}
+.box{width:min(100%,340px);border:3px solid #241320;background:linear-gradient(#fff0cc,#eccb8c);color:var(--ink);border-radius:22px;padding:20px 20px 22px;box-shadow:inset 0 3px 0 #fffbe9,0 7px 0 #7a4a25;text-align:center}
+.box h1,.box h2{margin:0;font-weight:800;font-size:44px;line-height:1.05}
+.box h2{font-size:38px}
+.box p{margin:8px 0 14px;font-size:16px;text-wrap:balance}
+.box button{display:block;width:100%;min-height:50px;border-radius:14px;margin-top:11px;color:#fff;font-weight:800;font-size:20px;background-color:var(--blue);box-shadow:0 4px 0 #1d479c}
+.box button{border:2px solid #241320;background-image:linear-gradient(#ffffff40,#ffffff00 50%);text-shadow:0 2px 0 #24132080}
+.box button:active{transform:translateY(3px);box-shadow:0 1px 0 #1d479c}
+.box button.alt{background-color:#8a5a34;box-shadow:0 4px 0 #5f3b1f}
+.box button.hot{background-color:var(--red);box-shadow:0 4px 0 #96212b}
+.box button.gold{background-color:#c9820e;box-shadow:0 4px 0 #87540a}
+.box button:disabled{filter:saturate(.3);opacity:.7;cursor:default}
+#asker,#who{overflow:hidden;text-overflow:ellipsis}#who{display:block;white-space:nowrap}
+#peers div{display:flex;align-items:center;gap:10px;background:#fff6df;border:2px solid #d9b36c;border-radius:14px;padding:6px 6px 8px 14px;margin-top:8px;text-align:left}
+#peers span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#peers button{width:auto;margin:0;min-height:44px;font-size:16px;padding:0 14px}
+#web input{width:100%;height:48px;border:2px solid #d9b36c;border-radius:14px;background:#fffaf0;color:var(--ink);font:inherit;text-align:center;margin-top:4px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#ask{z-index:4}
+#score{display:flex;justify-content:center;align-items:center;gap:10px;font-size:26px;font-weight:800;color:#fff;margin:14px 0 4px}
+#score .cr{width:62px;height:56px;font-size:34px;border-radius:14px}#score em{font-style:normal;color:var(--ink)}
+@media(max-height:620px){.box h1{font-size:34px}.box p{margin:4px 0}.box button{min-height:44px;margin-top:8px}.card canvas{aspect-ratio:1/.7}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app">
+ <header><span class="cr r" id="c1" aria-label="Rakip taç">0</span><p><span id="who">Kırmızı bot</span><small id="lvl"></small></p><span id="time">3:00</span><span class="cr b" id="c0" aria-label="Senin tacın">0</span><button id="pause" aria-label="Duraklat"><i></i></button></header>
+ <div id="stage"><canvas id="gl"></canvas><canvas id="cv"></canvas><p id="say" role="status"></p></div>
+ <footer><div id="hand"><div id="next">Sırada<div class="card"><canvas></canvas></div></div></div><div id="el"><b id="ev">5</b><div id="bar"><i></i></div></div></footer>
+ <section class="over" id="menu"><div class="box"><h1>Köprübaşı</h1><p>Kartı sahaya sürükle, köprüleri geç, üç dakikada rakibin kulelerini yık.</p><button data-l="kolay">Kolay bot</button><button data-l="orta" class="alt">Orta bot</button><button data-l="zor" class="hot">Zor bot</button><button id="duel" class="gold">Arkadaşınla oyna</button></div></section>
+ <section class="over" id="lobby" hidden><div class="box"><h2 id="lobT">Meydan oku</h2><p id="net">Bağlanıyor…</p><div id="web" hidden><input id="nick" maxlength="16" placeholder="Adın" aria-label="Adın" autocomplete="off"><button id="ready" class="hot" hidden>Maça katıl</button><button id="invite" class="gold">Davet linkini gönder</button><button id="copy">Linki kopyala</button><input id="url" readonly hidden aria-label="Davet linki"></div><div id="peers"></div><claude-share hidden><button class="gold">Arkadaşını davet et</button></claude-share><button id="back" class="alt">Geri</button></div></section>
+ <section class="over" id="stop" hidden><div class="box"><h2 id="stopT">Duraklatıldı</h2><button id="go">Devam et</button><button id="quit" class="alt">Maçı bırak</button></div></section>
+ <section class="over" id="end" hidden><div class="box"><h2 id="res"></h2><div id="score"><span class="cr b" id="s0"></span><em>-</em><span class="cr r" id="s1"></span></div><p id="why"></p><button id="again">Tekrar oyna</button><button id="home" class="alt">Zorluk seç</button></div></section>
+ <section class="over" id="ask" hidden><div class="box"><h2 id="asker"></h2><p>sana meydan okuyor!</p><button id="yes">Kabul et</button><button id="no" class="alt">Reddet</button></div></section>
+</div>
+<script src="three.min.js"></script>
+<script src="sim.js"></script>
+<script src="bot.js"></script>
+<script src="models.js"></script>
+<script src="stage.js"></script>
+<script src="relay.js"></script>
+<script src="net.js"></script>
+<script src="ui.js"></script>
+</body></html>
